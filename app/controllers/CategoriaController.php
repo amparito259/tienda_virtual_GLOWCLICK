@@ -14,9 +14,10 @@ class CategoriaController
 
             require_once __DIR__ . "/../../views/categorias/index.php";
         } catch (Exception $e) {
-            echo "Error en el controlador de categoria" . $e->getMessage();
+            echo "Error en el controlador de categoria: " . $e->getMessage();
         }
     }
+
     public function crear()
     {
         require_once __DIR__ . '/../../views/categorias/crear.php';
@@ -24,8 +25,8 @@ class CategoriaController
 
     public function guardar()
     {
-        $nombre = $_POST['nombre'];
-        $descripcion = $_POST['descripcion'];
+        $nombre = $_POST['nombre'] ?? '';
+        $descripcion = $_POST['descripcion'] ?? '';
 
         $modelCategoria = new Categoria();
         $resultado = $modelCategoria->guardar($nombre, $descripcion);
@@ -38,15 +39,16 @@ class CategoriaController
         }
     }
 
-    //<-- Agregando el método editar 22/10/2026 -->
+    // <-- Agregando el método editar 22/10/2026 -->
     public function editar()
     {
         $modelCategoria = new Categoria();
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $id_categoria  = filter_input(INPUT_POST, 'id_categoria', FILTER_VALIDATE_INT);
-            $nombre         = filter_input(INPUT_POST, 'nombre', FILTER_DEFAULT);
-            $descripcion    = filter_input(INPUT_POST, 'descripcion', FILTER_DEFAULT);
+            $id_categoria = filter_input(INPUT_POST, 'id_categoria', FILTER_VALIDATE_INT);
+            $nombre       = filter_input(INPUT_POST, 'nombre', FILTER_DEFAULT);
+            $descripcion  = filter_input(INPUT_POST, 'descripcion', FILTER_DEFAULT);
+
             if (empty($nombre)) {
                 echo "El nombre de la categoría es obligatorio.";
                 return;
@@ -67,12 +69,11 @@ class CategoriaController
         require_once __DIR__ . '/../../views/categorias/editar.php';
     }
 
-
-public function eliminar() {
+    // <-- Agregando el método eliminar 26/10/2026 -->
+    public function eliminar()
+    {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $id = $_POST['id_categoria'];
-            
-            // Usamos una variable local al igual que en index, guardar y editar
+            $id = $_POST['id_categoria'] ?? '';
             $modelCategoria = new Categoria();
 
             try {
@@ -92,4 +93,78 @@ public function eliminar() {
         }
     }
 
+    // 30/11/2026 - Listar categorías en formato JSON
+    public function listarJson()
+    {
+        header("Content-Type: application/json; charset=utf-8");
+
+        $modelCategoria = new Categoria();
+
+        try {
+            $categorias = $modelCategoria->getAll();
+            echo json_encode($categorias, JSON_UNESCAPED_UNICODE);
+        } catch (PDOException $e) {
+            http_response_code(500);
+            echo json_encode(
+                ["error" => "Error al obtener las categorías"],
+                JSON_UNESCAPED_UNICODE
+            );
+        }
+    }
+
+    // 30/11/2026 - Guardar categoría desde JSON
+    public function guardarJson()
+    {
+        header("Content-Type: application/json; charset=utf-8");
+
+        $json = file_get_contents("php://input");
+        $datos = json_decode($json, true);
+
+        if (json_last_error() !== JSON_ERROR_NONE || !is_array($datos)) {
+            http_response_code(400);
+            echo json_encode([
+                "success" => false,
+                "mensaje" => "Error: el JSON enviado no es válido."
+            ], JSON_UNESCAPED_UNICODE);
+            return;
+        }
+
+        $nombre = trim($datos['nombre'] ?? '');
+        $descripcion = trim($datos['descripcion'] ?? '');
+
+        if ($nombre === '' || $descripcion === '') {
+            http_response_code(400);
+            echo json_encode([
+                "success" => false,
+                "mensaje" => "Error: los datos enviados están incompletos."
+            ], JSON_UNESCAPED_UNICODE);
+            return;
+        }
+
+        $modelCategoria = new Categoria();
+        $resultado = $modelCategoria->guardar($nombre, $descripcion);
+
+        if ($resultado) {
+            http_response_code(201);
+            echo json_encode([
+                "success" => true,
+                "mensaje" => "Categoría registrada correctamente",
+                "id_categoria" => $resultado
+            ], JSON_UNESCAPED_UNICODE);
+        } else {
+            http_response_code(500);
+            echo json_encode([
+                "success" => false,
+                "mensaje" => "Error al registrar la categoría"
+            ], JSON_UNESCAPED_UNICODE);
+        }
+    }
 }
+
+
+
+
+
+
+
+

@@ -2,6 +2,7 @@
 $rutas=[
     "GET" => [
           "/" => ['HomeController','index'],
+          //listar//
         "/categoria" => ['categoriaController', 'listar'],
         "/clientes" => ['clienteController', 'listar'],
         "/producto" => ['productoController', 'listar'],
@@ -9,8 +10,12 @@ $rutas=[
         "/usuario" => ['usuarioController', 'listar'],
         "/venta" => ['ventaController', 'listar'],
 
-        "/api/producto" => ['productoController', 'listarjson'],
+        //api//
+        "/api/categoria" => ["categoriaController", "listarJson"],
+        "/api/productos" => ["ProductoController", "listarJson"],
+       
 
+        //crear//
         "/categoria/crear" => ['categoriaController', 'crear'],
         "/clientes/crear" => ['clienteController', 'crear'],
         "/proveedor/crear" => ['proveedorController', 'crear'],
@@ -18,6 +23,7 @@ $rutas=[
         "/venta/crear" => ['ventaController', 'crear'],
         "/producto/crear" => ['productoController', 'crear'],
 
+        //editar//
         "/categoria/editar" => ['categoriaController', 'editar'],
         "/clientes/editar" => ['clienteController', 'editar'],
         "/producto/editar" => ['productoController', 'editar'],
@@ -31,6 +37,8 @@ $rutas=[
         "/categoria/guardar" => ['categoriaController', 'guardar'],
         "/categoria/actualizar" => ['categoriaController', 'actualizar'],
         "/categoria/eliminar" => ['categoriaController', 'eliminar'],
+         //api//
+        "/api/categoria" => ["categoriaController", "guardarJson"],
 
         "/clientes/guardar" => ['clienteController', 'guardar'],
         "/clientes/actualizar" => ['clienteController', 'actualizar'],
@@ -39,6 +47,8 @@ $rutas=[
         "/producto/guardar" => ['productoController', 'guardar'],
         "/producto/actualizar" => ['productoController', 'actualizar'],
         "/producto/eliminar" => ['productoController', 'eliminar'],
+        //api//
+        "/api/productos" => ["ProductoController", "guardarJson"],
 
         "/proveedor/guardar" => ['proveedorController', 'guardar'],
         "/proveedor/actualizar" => ['proveedorController', 'actualizar'],

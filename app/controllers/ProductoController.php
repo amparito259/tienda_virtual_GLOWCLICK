@@ -100,6 +100,40 @@ public function listarjson(){
     header("content-Type: application/json; charset=utf-8");
     $producto = new producto();
     $producto = $producto-> getAll();
-    echo json_encode($producto);
+    echo json_encode($producto, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
 }
+
+//30/11/2026//
+public function guardarJson()
+    {
+   header("Content-Type: application/json ");
+   $json = file_get_contents("php://input");
+   $datos = json_decode($json, true);
+
+   $nombre = $datos['nombre'];
+   $precio = $datos['precio'] >0;
+   $stock = $datos['stock'] >0;
+   $id_categoria  = $datos['id_categoria'];
+   $id_categoria = $datos['id_categoria'];
+
+    $producto = new Producto();
+    $resultado = $producto->guardar(
+        $nombre,
+        $precio,
+        $stock,
+        $id_categoria,
+        $id_categoria,
+    );
+    if ($resultado) {
+        echo json_encode([
+            "success" => true,
+            "mensaje" => "Producto registrado correctamente"
+        ]);
+    } else {
+        echo json_encode([
+            "success" => false,
+            "mensaje" => "Error al registrar el producto"
+        ]);
+    }
+   }
 }
