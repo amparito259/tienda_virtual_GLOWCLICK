@@ -19,23 +19,21 @@ class UsuarioController {
         require_once __DIR__ . '/../../views/usuarios/crear.php';
     }
 
-    public function guardar(){
+  public function guardar(){
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $nombre = trim($_POST['nombre'] ?? '');
-            $correo = trim($_POST['correo'] ?? '');
-            $contrasena = $_POST['contrasena'] ?? '';
-            $estado = trim($_POST['estado'] ?? 'Activo');
+            $id_persona     = filter_input(INPUT_POST, 'id_persona', FILTER_VALIDATE_INT);
+            $nombre_usuario = trim($_POST['nombre_usuario'] ?? '');
+            $clave          = $_POST['clave'] ?? '';
+            $activo         = filter_input(INPUT_POST, 'activo', FILTER_VALIDATE_INT);
 
-            if (empty($nombre) || empty($correo) || empty($contrasena)) {
-                echo "Nombre, correo y contraseña son obligatorios.";
+            if (empty($id_persona) || empty($nombre_usuario) || empty($clave) || $activo === false || $activo === null) {
+                echo "Persona, nombre de usuario, clave y estado son obligatorios.";
                 return;
             }
 
-            // Encriptar la contraseña por seguridad
-            $contrasenaHash = password_hash($contrasena, PASSWORD_BCRYPT);
-
+            // Agregando password_hash() 03/12/026 // 
             $modelUsuario = new Usuario();
-            $resultado = $modelUsuario->guardar($nombre, $correo, $contrasenaHash, $estado);
+            $resultado = $modelUsuario->guardar($id_persona, $nombre_usuario, $clave, $activo);
 
             if ($resultado) {
                 header("Location: /usuario");

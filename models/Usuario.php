@@ -10,10 +10,10 @@ class Usuario {
         $this->connection = $database->connect();
     }
 
-    public function getAll()
+   public function getAll()
     {
         try {
-            $sql = "SELECT id_usuario, nombre, correo, contrasena, estado FROM usuario";
+            $sql = "SELECT id_usuario, id_persona, nombre_usuario, password_hash, activo, creado_en FROM usuarios";
             $consulta = $this->connection->query($sql);
             return $consulta->fetchAll();
         } catch (PDOException $e) {
@@ -22,18 +22,22 @@ class Usuario {
         }
     }
 
-    public function guardar($nombre, $correo, $contrasena, $estado)
+  public function guardar($id_persona, $nombre_usuario, $clave, $activo)
     {
         try {
-            $sql = "INSERT INTO usuario (nombre, correo, contrasena, estado) 
-                    VALUES (:nombre, :correo, :contrasena, :estado)";
+            $sql = "INSERT INTO usuarios (id_persona, nombre_usuario, password_hash, activo) 
+                    VALUES (:id_persona, :nombre_usuario, :password_hash, :activo)";
+
             $consulta = $this->connection->prepare($sql);
-            $consulta->bindParam(":nombre", $nombre);
-            $consulta->bindParam(":correo", $correo);
-            $consulta->bindParam(":contrasena", $contrasena);
-            $consulta->bindParam(":estado", $estado);
-            $consulta->execute();
-            
+
+            // Agregando password_hash() 03/12/026 // 
+            $consulta->execute([
+                ":id_persona"     => $id_persona,
+                ":nombre_usuario" => $nombre_usuario,
+                ":password_hash"  => password_hash($clave, PASSWORD_BCRYPT),
+                ":activo"         => $activo
+            ]);
+
             return $this->connection->lastInsertId();
         } catch (PDOException $e) {
             echo "Error guardando usuario: " . $e->getMessage();
