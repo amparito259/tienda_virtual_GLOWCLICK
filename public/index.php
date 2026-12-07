@@ -7,6 +7,7 @@ require_once __DIR__ . "/../app/controllers/UsuarioController.php";
 require_once __DIR__ . "/../app/controllers/VentaController.php";
 require_once __DIR__ . "/../app/controllers/HomeController.php";
 
+
 $method = $_SERVER['REQUEST_METHOD']; 
 $uri = $_SERVER['REQUEST_URI'];
 $ruta = parse_url($uri, PHP_URL_PATH);
@@ -25,13 +26,135 @@ if ($enrutamiento !== null) {
     echo "error 404 pagina no encontrada";
 }
 
-
-
-// 03/12/2026 //
+// 07/12/2026 //
 $clave = "claveprueba123654";
 $hash = password_hash($clave, PASSWORD_DEFAULT);
 
 echo $hash;
 echo "<br>";
 echo password_hash($clave, PASSWORD_DEFAULT);
+
+
+
+?>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<?php
+// require_once __DIR__ . '/../models/Animal.php';
+// $animal = new Animal("Max", "Perro", "Labrador", 3, "Dorado");
+// echo $animal->mostrar();
 ?>

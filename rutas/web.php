@@ -9,7 +9,8 @@ $rutas=[
         "/proveedor" => ['proveedorController', 'listar'],
         "/usuario" => ['usuarioController', 'listar'],
         "/venta" => ['ventaController', 'listar'],
-
+        
+        '/sesion' => ['SesionPruebaController', 'mostrar'],
         //api//
         "/api/categoria" => ["categoriaController", "listarJson"],
         "/api/productos" => ["ProductoController", "listarJson"],
@@ -61,6 +62,10 @@ $rutas=[
         "/venta/guardar" => ['ventaController', 'guardar'],
         "/venta/actualizar" => ['ventaController', 'actualizar'],
         "/venta/eliminar" => ['ventaController', 'eliminar'],
+
+        '/sesion/guardar' => ['SesionPruebaController', 'guardar'],
+        '/sesion/modificar' => ['SesionPruebaController', 'modificar'],
+        '/sesion/eliminar' => ['SesionPruebaController', 'eliminar'],
  
     ]
 ];

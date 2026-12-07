@@ -102,4 +102,62 @@ public function listarjson(){
     $sql ="SELET * FROM producto";
     return json_decode($sql);
 }
+
+
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// class Animal
+// {
+//     private string $nombre;
+//     private string $especie;
+//     private string $raza;
+//     private int $edad;
+//     private string $color;
+
+//     public function __construct(string $nombre, string $especie, string $raza, int $edad, string $color)
+//     {
+//         $this->nombre = $nombre;
+//         $this->especie = $especie;
+//         $this->raza = $raza;
+//         $this->edad = $edad;
+//         $this->color = $color;
+//     }
+
+//     public function mostrar(): string
+//     {
+//         return "{$this->nombre} | Especie: {$this->especie} | Raza: {$this->raza} | Edad: {$this->edad} años | Color: {$this->color}";
+//     }
+// }
